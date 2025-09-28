@@ -1,5 +1,12 @@
 package com.nbl.payment.service;
 
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.nbl.commons.dto.OrderRequestDto;
 import com.nbl.commons.dto.PaymentRequestDto;
 import com.nbl.commons.event.OrderEvent;
@@ -9,13 +16,8 @@ import com.nbl.payment.entity.UserBalance;
 import com.nbl.payment.entity.UserTransaction;
 import com.nbl.payment.repository.UserBalanceRepository;
 import com.nbl.payment.repository.UserTransactionRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.annotation.PostConstruct;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Service
 public class PaymentService {
@@ -42,11 +44,14 @@ public class PaymentService {
      **/
     @Transactional
     public PaymentEvent newOrderEvent(OrderEvent orderEvent) {
+        System.out.println("Entered new order event");
         OrderRequestDto orderRequestDto = orderEvent.getOrderRequestDto();
 
         PaymentRequestDto paymentRequestDto = new PaymentRequestDto(orderRequestDto.getOrderId(),
                 orderRequestDto.getUserId(), orderRequestDto.getAmount());
 
+
+        System.out.println("here jst before return, " + orderRequestDto.toString());
         return userBalanceRepository.findById(orderRequestDto.getUserId())
                 .filter(ub -> ub.getPrice() > orderRequestDto.getAmount())
                 .map(ub -> {
