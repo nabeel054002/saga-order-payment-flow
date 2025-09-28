@@ -1,11 +1,16 @@
 package com.nbl.commons.dto;
-import lombok.*;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class PaymentRequestDto {
-    private Integer productId;
+
+    private Integer orderId;
     private Integer userId;
     private Integer amount;
+
 }

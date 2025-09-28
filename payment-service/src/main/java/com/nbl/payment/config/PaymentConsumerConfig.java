@@ -1,16 +1,18 @@
 package com.nbl.payment.config;
 
+import java.util.function.Function;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
 import com.nbl.commons.event.OrderEvent;
 import com.nbl.commons.event.OrderStatus;
 import com.nbl.commons.event.PaymentEvent;
 import com.nbl.payment.service.PaymentService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-
-import java.util.function.Function;
 
 @Configuration
 public class PaymentConsumerConfig {
